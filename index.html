@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savannah Escapes</title>
+<meta name="description" content="Savannah Escapes. Our new website is on its way.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#FAEEDF">
+<link rel="preload" href="/Figtree-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+  @font-face { font-family: "Figtree"; font-weight: 400; font-style: normal; font-display: swap; src: url("/Figtree-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "Figtree"; font-weight: 800; font-style: normal; font-display: swap; src: url("/Figtree-ExtraBold.ttf") format("truetype"); }
+  :root {
+    --se-common-ground: #412E21;
+    --se-sunlit-stone: #FAEEDF;
+    --se-font: Figtree, Arial, Helvetica, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column;
+    background: var(--se-sunlit-stone);
+    color: var(--se-common-ground);
+    font-family: var(--se-font); font-weight: 400; font-size: 17px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 48px 24px;
+  }
+  .logo { width: min(440px, 78vw); height: auto; display: block; }
+  .rule { width: 48px; height: 1px; background: var(--se-common-ground); opacity: 0.35; margin: 48px auto 32px; }
+  h1 { font-weight: 800; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+  p { margin-top: 12px; }
+  a { color: var(--se-common-ground); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--se-common-ground); outline-offset: 3px; border-radius: 2px; }
+  footer { padding: 24px; text-align: center; font-size: 13px; line-height: 1.45; opacity: 0.75; }
+  @media (max-width: 767px) {
+    body { font-size: 16px; }
+    h1 { font-size: 24px; }
+    .rule { margin: 40px auto 28px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/savannah-escapes-logo-master-common-ground.svg" alt="Savannah Escapes" width="482" height="60">
+  <div class="rule" aria-hidden="true"></div>
+  <h1>Our new website is on its way.</h1>
+  <p>In the meantime, email us at <a href="mailto:explore@savannahescapes.au">explore@savannahescapes.au</a></p>
+</main>
+<footer>
+  Savannah Escapes &middot; ABN 67 478 249 074
+</footer>
+</body>
+</html>
