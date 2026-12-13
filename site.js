@@ -32,21 +32,25 @@
       return fetch('/suburbs.json').then(function (r) { return r.json(); }).then(function (d) { data = d; return d; }).catch(function () { data = []; return data; });
     }
     function close() { list.hidden = true; sub.setAttribute('aria-expanded', 'false'); sub.removeAttribute('aria-activedescendant'); active = -1; }
-    function choose(i) { if (items[i]) { sub.value = items[i]; } close(); }
+    function label(r) { return r[0] + ' ' + r[1] + ' ' + r[2]; }
+    function choose(i) { if (items[i]) { sub.value = items[i]; sub.dataset.picked = items[i]; setError(sub, false); } close(); }
     function render(q) {
-      q = q.trim().toLowerCase();
+      q = q.trim().toLowerCase().replace(/\s+/g, ' ');
       if (q.length < 2 || !data) { close(); return; }
-      var digits = /^\d+$/.test(q), starts = [], within = [];
-      for (var i = 0; i < data.length && starts.length < 8; i++) {
-        var name = data[i][0], pc = data[i][1], label = name + ' ' + pc, n = name.toLowerCase();
-        if (digits ? pc.indexOf(q) === 0 : n.indexOf(q) === 0) starts.push(label);
-        else if (!digits && within.length < 8 && n.indexOf(q) > 0) within.push(label);
+      var pc = (q.match(/\b\d{3,4}\b/) || [''])[0], words = q.replace(/\b\d+\b/g, '').trim();
+      var starts = [], within = [];
+      for (var i = 0; i < data.length && starts.length < 12; i++) {
+        var r = data[i], n = r[0].toLowerCase();
+        if (pc && r[2].indexOf(pc) !== 0) continue;
+        if (!words) { starts.push(label(r)); continue; }
+        if (n.indexOf(words) === 0) starts.push(label(r));
+        else if (within.length < 12 && n.indexOf(' ' + words) > 0) within.push(label(r));
       }
-      items = starts.concat(within).slice(0, 8);
+      items = starts.concat(within).slice(0, 12);
       list.innerHTML = '';
-      items.forEach(function (label, i) {
+      items.forEach(function (text, i) {
         var li = document.createElement('li');
-        li.id = 'f-suburb-opt-' + i; li.setAttribute('role', 'option'); li.textContent = label;
+        li.id = 'f-suburb-opt-' + i; li.setAttribute('role', 'option'); li.textContent = text;
         li.addEventListener('mousedown', function (e) { e.preventDefault(); choose(i); });
         list.appendChild(li);
       });
@@ -59,12 +63,12 @@
       if (opts[i]) { sub.setAttribute('aria-activedescendant', opts[i].id); opts[i].scrollIntoView({ block: 'nearest' }); }
     }
     sub.addEventListener('focus', load);
-    sub.addEventListener('input', function () { load().then(function () { render(sub.value); }); });
+    sub.addEventListener('input', function () { delete sub.dataset.picked; load().then(function () { render(sub.value); }); });
     sub.addEventListener('keydown', function (e) {
       if (list.hidden) return;
       if (e.key === 'ArrowDown') { e.preventDefault(); highlight(Math.min(active + 1, items.length - 1)); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); highlight(Math.max(active - 1, 0)); }
-      else if (e.key === 'Enter' && active > -1) { e.preventDefault(); choose(active); }
+      else if (e.key === 'Enter') { e.preventDefault(); choose(active > -1 ? active : 0); }
       else if (e.key === 'Escape') { close(); }
     });
     sub.addEventListener('blur', close);
@@ -80,7 +84,7 @@
     if (on) {
       wrap.classList.add('error'); field.setAttribute('aria-invalid', 'true');
       if (!msg) { msg = document.createElement('p'); msg.className = 'msg'; msg.id = field.id + '-msg'; wrap.appendChild(msg); }
-      msg.textContent = field.getAttribute('data-msg') || 'Fill in this field';
+      msg.textContent = on === 'pick' ? 'Choose your suburb from the list as you type' : (field.getAttribute('data-msg') || 'Fill in this field');
       field.setAttribute('aria-describedby', msg.id);
     } else {
       wrap.classList.remove('error'); field.removeAttribute('aria-invalid');
@@ -95,6 +99,7 @@
     Array.prototype.forEach.call(form.querySelectorAll('input, select, textarea'), function (f) {
       if (f.type === 'hidden' || f.name === '_gotcha') return;
       var bad = !f.checkValidity() || (f.required && !f.value.trim());
+      if (!bad && f.id === 'f-suburb' && f.dataset.picked !== f.value) bad = 'pick';
       setError(f, bad);
       if (bad && !first) first = f;
     });
@@ -113,6 +118,7 @@
       .then(function (r) {
         if (!r.ok) throw new Error();
         form.reset();
+        if (sub) delete sub.dataset.picked;
         status.textContent = 'Thanks, your enquiry has come through. We’ll be in touch.';
       })
       .catch(function () {
