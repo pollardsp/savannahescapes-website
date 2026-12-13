@@ -1,4 +1,4 @@
-/* Savannah Escapes website. Built to Brand Guidelines (Rev D), 10 December 2026. */
+/* Savannah Escapes website. Built to Brand Guidelines (Rev D), 10 December 2026, with Steve's 13 December Common Ground header and owner button (for Rev E). */
 @font-face { font-family: "Figtree"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/Figtree-Regular.ttf") format("truetype"); }
 @font-face { font-family: "Figtree"; font-weight: 800; font-style: normal; font-display: swap; src: url("/fonts/Figtree-ExtraBold.ttf") format("truetype"); }
 
@@ -38,21 +38,22 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .wrap { max-width: 1264px; margin: 0 auto; padding: 0 var(--margin); }
 .measure { max-width: 70ch; }
 
-/* Header: Sunlit Stone, 72 px desktop, 60 px phone */
-.site-header { background: var(--ss); position: sticky; top: 0; z-index: 10; }
+/* Header: Common Ground with the Sunlit Stone master logo (primary logo), 72 px desktop, 60 px phone */
+.site-header { background: var(--cg); color: var(--ss); position: sticky; top: 0; z-index: 10; }
 .site-header .wrap { height: 72px; display: flex; align-items: center; gap: 24px; }
 .site-header .logo { flex: 0 0 auto; display: block; }
 .site-header .logo img { width: 220px; height: auto; }
 .nav { margin-left: auto; display: flex; align-items: center; gap: 28px; }
-.nav a { font-size: 16px; text-decoration: none; }
+.nav a { font-size: 16px; text-decoration: none; color: var(--ss); }
+.site-header a:focus-visible, .site-header button:focus-visible { outline-color: var(--ss); }
 .nav a:hover, .nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
-.menu-btn { display: none; background: none; border: 0; padding: 8px; margin-left: 8px; cursor: pointer; color: var(--cg); }
+.menu-btn { display: none; background: none; border: 0; padding: 8px; margin-left: 8px; cursor: pointer; color: var(--ss); }
 .menu-btn svg { display: block; }
 .header-cta { flex: 0 0 auto; }
 @media (max-width: 960px) {
   .site-header .wrap { height: 60px; gap: 12px; }
   .site-header .logo img { width: 180px; }
-  .nav { display: none; position: absolute; left: 0; right: 0; top: 60px; background: var(--ss); flex-direction: column; align-items: flex-start; gap: 0; padding: 8px var(--margin) 20px; border-top: 1px solid rgba(65,46,33,.15); }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 60px; background: var(--cg); flex-direction: column; align-items: flex-start; gap: 0; padding: 8px var(--margin) 20px; border-top: 1px solid rgba(250,238,223,.2); }
   .nav.open { display: flex; }
   .nav a { padding: 12px 0; width: 100%; }
   .menu-btn { display: block; order: 3; }
@@ -66,8 +67,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 /* Buttons (6.2) */
 .btn { display: inline-block; height: 48px; line-height: 48px; padding: 0 24px; border: 0; border-radius: var(--r);
        font-family: var(--font); font-weight: 800; font-size: 16px; color: var(--cg); text-decoration: none; cursor: pointer; white-space: nowrap; }
-.btn-owner { background: var(--sage); }
-.btn-owner:hover, .btn-owner:active { background: var(--cg); color: var(--ss); }
+/* Owner button: Common Ground with Sunlit Stone words, Wild Sage on hover (never Wild Sage words on Common Ground) */
+.btn-owner { background: var(--cg); color: var(--ss); }
+.btn-owner:hover, .btn-owner:active { background: var(--sage); color: var(--cg); }
+/* On the Common Ground header it flips to Sunlit Stone */
+.site-header .btn-owner { background: var(--ss); color: var(--cg); }
+.site-header .btn-owner:hover, .site-header .btn-owner:active { background: var(--sage); color: var(--cg); }
 .btn-guest { background: var(--sky); }
 .btn-guest:hover, .btn-guest:active { background: var(--cg); color: var(--ss); }
 .btn:focus-visible { outline: 2px solid var(--cg); outline-offset: 2px; }
